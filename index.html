@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Capital Bank | O Futuro das Finanças</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Teko:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- App Background & Overlays -->
+    <div id="app-background"></div>
+    <div id="loading"><div class="loading-spinner"></div></div>
+    <div id="toast" class="toast"></div>
+
+    <!-- Main Navigation Bar -->
+    <header class="navbar hidden" id="navbar">
+        <div class="nav-logo"><i data-lucide="zap"></i><h1>AURORA</h1></div>
+        <nav class="nav-links">
+            <a href="#dashboard" class="nav-link active" title="Dashboard"><i data-lucide="layout-dashboard"></i></a>
+            <a href="#transactions" class="nav-link" title="Transações"><i data-lucide="arrow-right-left"></i></a>
+            <a href="#cards" class="nav-link" title="Cartões"><i data-lucide="credit-card"></i></a>
+            <a href="#investments" class="nav-link" title="Investimentos"><i data-lucide="trending-up"></i></a>
+            <a href="#store" class="nav-link" title="Loja"><i data-lucide="shopping-cart"></i></a>
+            <a href="#my-products" class="nav-link" title="Meus Produtos"><i data-lucide="package"></i></a>
+            <a href="#games" class="nav-link" title="Jogos"><i data-lucide="gamepad-2"></i></a>
+        </nav>
+        <div class="nav-user-actions">
+             <a href="#settings" class="nav-link" title="Definições"><i data-lucide="settings"></i></a>
+             <button id="logoutBtn" class="nav-link logout-btn" title="Sair"><i data-lucide="log-out"></i></button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app"></main>
+    
+    <!-- Floating Action Button for AI Assistant -->
+    <button id="ai-help-fab" class="fab hidden" title="Ajuda da IA Aurora"><i data-lucide="sparkles"></i></button>
+
+    <!-- Firebase SDKs (Latest as of Sep 2025 - v10.12.2) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, setPersistence, browserSessionPersistence, inMemoryPersistence, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, reauthenticateWithCredential, EmailAuthProvider, updatePassword, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getDatabase, ref, set, get, onValue, off, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+        
+        // Substitua com os dados do seu projeto Firebase.
+        const firebaseConfig = {
+  apiKey: "AIzaSyChvOc4mp34Xj1H-eVymYvmLoocRcJOUEw",
+  authDomain: "aurora-f5c63.firebaseapp.com",
+  databaseURL: "https://aurora-f5c63-default-rtdb.firebaseio.com",
+  projectId: "aurora-f5c63",
+  storageBucket: "aurora-f5c63.firebasestorage.app",
+  messagingSenderId: "74923929901",
+  appId: "1:74923929901:web:a7a3d970b95e57121fa3a4"
+};
+
+        // Initialize Firebase and make services globally available
+        try {
+            const app = initializeApp(firebaseConfig);
+            window.firebase = {
+                app,
+                auth: getAuth(app),
+                db: getDatabase(app),
+                authFunc: { setPersistence, browserSessionPersistence, inMemoryPersistence, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, reauthenticateWithCredential, EmailAuthProvider, updatePassword, deleteUser },
+                dbFunc: { ref, set, get, onValue, off, serverTimestamp, runTransaction }
+            };
+            window.firebaseReady = true;
+            console.log("Firebase v10.12.2 inicializado com sucesso.");
+        } catch (e) {
+            console.error("Erro ao inicializar o Firebase:", e);
+            window.firebaseReady = false;
+        }
+    </script>
+    
+    <!-- Main Application Logic -->
+    <script src="aurora-bank.js"></script>
+</body>
+</html>
